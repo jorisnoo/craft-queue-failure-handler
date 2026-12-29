@@ -19,10 +19,12 @@
 
 return [
     'rules' => [
-        // Example: drop Formie integration jobs whose Mailchimp account has been deactivated.
+        // Example for a custom job. Replace the class and messages with your own.
+        // Formie 4's TriggerIntegration keeps provider errors in Diagnostics.
+        // Matching its generic error or class alone would also delete retryable jobs.
         // [
-        //     'jobClass' => \verbb\formie\jobs\TriggerIntegration::class,
-        //     'message' => '/User Disabled|account has been deactivated/i',
+        //     'jobClass' => \modules\jobs\SyncMailchimpSubscriber::class,
+        //     'message' => '/\A(?:User Disabled|account has been deactivated)\z/i',
         // ],
     ],
 ];

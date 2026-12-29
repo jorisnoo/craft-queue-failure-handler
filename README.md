@@ -29,23 +29,30 @@ return [
 
 ## Configuration
 
-Create `config/queue-failure-handler.php`:
+Create `config/queue-failure-handler.php`. This example assumes a custom job that reports a deactivated account with one of two messages. The rule matches the entire message, ignoring case. Replace the class and messages with those from your own job.
 
 ```php
 <?php
 
-use verbb\formie\jobs\TriggerIntegration;
-
 return [
     'rules' => [
-        // Drop Formie Mailchimp jobs whose account has been deactivated.
         [
-            'jobClass' => TriggerIntegration::class,
-            'message' => '/User Disabled|account has been deactivated/i',
+            'jobClass' => \modules\jobs\SyncMailchimpSubscriber::class,
+            'message' => '/\A(?:User Disabled|account has been deactivated)\z/i',
         ],
     ],
 ];
 ```
+
+### Formie 4
+
+If you copied the old Mailchimp rule for `verbb\formie\jobs\TriggerIntegration`, remove it. Message rules only see `$event->error->getMessage()`. Formie stores the provider error in Diagnostics and gives the queue a generic error.
+
+> Integration delivery failed. Open the Diagnostics panel for more information.
+
+Matching that message or the job class alone would also delete temporary and unknown failures. Leave those jobs in the queue for retries and check Diagnostics for the cause.
+
+### Rule types
 
 Each rule is either:
 
