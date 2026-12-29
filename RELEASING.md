@@ -14,7 +14,7 @@ Configured release checks:
 composer check
 ```
 
-This runs strict manifest validation, the Composer advisory audit, PHPStan and the Pest queue-event regressions. The `Package checks` status requires successful runs on both PHP 8.2 and 8.5 for pushes and pull requests.
+This runs strict manifest validation, the Composer advisory audit, PHPStan and the Pest queue-event regressions. On release pull requests and `main`, the `Package checks` status requires successful runs on both PHP 8.2 and 8.5.
 
 Install the project’s normal dependencies first. The helper runs these checks when publishing; dry-run prints them without executing them. Run any additional checks needed for the changed behavior before committing.
 

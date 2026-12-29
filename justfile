@@ -9,3 +9,7 @@ install:
 # Update dependencies
 update:
     composer update
+
+# Run the checks GitHub runs, with the installed dependencies
+verify:
+    composer check
